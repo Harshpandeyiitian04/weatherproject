@@ -1,0 +1,4 @@
+django-admin startproject weatherproject 
+cd weatherproject
+django-admin startapp weatherapp
+python manage.py runserver

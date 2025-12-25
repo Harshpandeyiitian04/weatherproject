@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'styles/style.css' %}">
+</head>
+<body>
+
+    <div class="container">
+        <h1 class="title">🌤 Weather App</h1>
+
+        <form action="" method="POST" class="search-box">
+            {% csrf_token %}
+            <input type="text" name="city" placeholder="Enter city..." required>
+            <button type="submit">Search</button>
+        </form>
+        <div class="weather-card">
+            <h2>{{ city }}</h2>
+            <img src="http://openweathermap.org/img/w/{{icon}}.png" alt="Weather Icon">
+            <h3>{{ temp }}°C</h3>
+            <p>{{ description|title }}</p>
+            <span class="date">{{ day }}</span>
+        </div>
+    </div>
+
+</body>
+</html>
